@@ -1,3 +1,4 @@
+# Ces variables sont consommées par les ressources de module/main.tf.
 variable "image" {
   description = "Docker image to use for the containers."
   type        = string

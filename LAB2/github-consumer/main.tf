@@ -11,7 +11,8 @@ provider "docker" {
   host = "unix:///var/run/docker.sock"
 }
 
-# Replace this source with your classmate's public GitHub repository/module.
+# Le module est téléchargé depuis GitHub, dans le sous-dossier LAB2/module.
+# Pour utiliser le module d'un camarade, remplacer cette URL par son dépôt public.
 module "nginx" {
   source = "github.com/MickaaaaL/SOLUTIONS-CLOUDS//LAB2/module?ref=main"
 
@@ -24,6 +25,7 @@ module "nginx" {
 }
 
 output "container_names" {
+  # Ces outputs récupèrent les valeurs exposées par le module GitHub.
   value = module.nginx.container_names
 }
 

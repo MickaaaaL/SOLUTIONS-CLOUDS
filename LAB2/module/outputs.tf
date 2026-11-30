@@ -1,3 +1,4 @@
+// Les outputs récupèrent les informations produites par les conteneurs de main.tf.
 output "container_names" {
   description = "Names of the containers created by the module."
   value       = docker_container.this[*].name
