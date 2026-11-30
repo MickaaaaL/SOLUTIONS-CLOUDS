@@ -11,6 +11,8 @@ Ce lab transforme le code de Lab 1 en module Terraform réutilisable.
 - `starting_port` : port hôte du premier conteneur ; les suivants utilisent `starting_port + 1`, etc.
 - `name_prefix` : préfixe des noms générés (`<prefix>-1`, `<prefix>-2`, ...).
 
+Chaque conteneur reçoit le même nom comme hostname Docker. Ce hostname est écrit dans sa page d'accueil Nginx.
+
 ## Tester localement
 
 Depuis `LAB2/example` :

@@ -4,6 +4,11 @@ output "container_names" {
   value       = docker_container.this[*].name
 }
 
+output "container_hostnames" {
+  description = "Hostnames displayed on each Nginx home page."
+  value       = docker_container.this[*].hostname
+}
+
 output "container_ports" {
   description = "Host ports assigned to the containers."
   value       = [for index in range(var.container_count) : var.starting_port + index]

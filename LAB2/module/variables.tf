@@ -3,6 +3,11 @@ variable "image" {
   description = "Docker image to use for the containers."
   type        = string
   default     = "nginx:latest"
+
+  validation {
+    condition     = trimspace(var.image) != ""
+    error_message = "image must not be empty."
+  }
 }
 
 variable "container_memory" {
@@ -11,8 +16,8 @@ variable "container_memory" {
   default     = 0
 
   validation {
-    condition     = var.container_memory >= 0
-    error_message = "container_memory must be greater than or equal to 0."
+    condition     = var.container_memory >= 0 && var.container_memory == floor(var.container_memory)
+    error_message = "container_memory must be a whole number greater than or equal to 0."
   }
 }
 
@@ -48,4 +53,9 @@ variable "name_prefix" {
   description = "Prefix used to generate container names."
   type        = string
   default     = "terraform-nginx"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z0-9][a-zA-Z0-9_.-]*$", var.name_prefix))
+    error_message = "name_prefix must start with a letter or number and contain only letters, numbers, underscores, dots, or hyphens."
+  }
 }
