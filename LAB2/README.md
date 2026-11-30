@@ -2,6 +2,36 @@
 
 Ce lab transforme le code de Lab 1 en module Terraform réutilisable.
 
+## Organisation des fichiers
+
+```text
+LAB2/
+├── module/
+│   ├── main.tf       # crée l'image et les conteneurs Docker
+│   ├── variables.tf  # déclare et valide les paramètres
+│   └── outputs.tf    # retourne les noms, hostnames et ports
+├── example/
+│   └── main.tf       # utilise le module local ../module
+└── terraform_github_micka/
+    ├── main.tf       # utilise le module depuis GitHub
+    └── .terraform.lock.hcl # verrouille la version du provider
+```
+
+Dans le Lab 1, [lab1.tf](../LAB1/lab1.tf) créait directement une image et un conteneur Nginx.
+Dans le Lab 2, cette logique est déplacée dans `module/` afin de pouvoir être réutilisée.
+
+Le fichier `example/main.tf` fournit les valeurs et appelle le module local. Le fichier
+`terraform_github_micka/main.tf` fait la même chose, mais télécharge le module depuis GitHub.
+
+## Pourquoi le fichier s'appelle `main.tf` ?
+
+`main.tf` est un nom choisi par convention pour le fichier principal. Terraform lit automatiquement
+tous les fichiers qui se terminent par `.tf` dans le dossier courant : le nom `main.tf` n'est donc
+pas obligatoire.
+
+Le fichier pourrait aussi s'appeler `lab2.tf` et Terraform fonctionnerait exactement de la même façon.
+Ici, `main.tf` signifie simplement : « configuration principale de ce dossier ».
+
 ## Paramètres configurables
 
 - `image` : image Docker à utiliser.
