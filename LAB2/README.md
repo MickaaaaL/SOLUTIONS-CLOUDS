@@ -17,8 +17,7 @@ LAB2/
     └── .terraform.lock.hcl # verrouille la version du provider
 ```
 
-Dans le Lab 1, [lab1.tf](../LAB1/lab1.tf) créait directement une image et un conteneur Nginx.
-Dans le Lab 2, cette logique est déplacée dans `module/` afin de pouvoir être réutilisée.
+Dans le Lab 2, la création et déploiement est dans `module/` afin de pouvoir être réutilisée.
 
 Le fichier `example/main.tf` fournit les valeurs et appelle le module local. Le fichier
 `terraform_github_micka/main.tf` fait la même chose, mais télécharge le module depuis GitHub.
