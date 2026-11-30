@@ -4,5 +4,6 @@ terraform.tfstate.*
 crash.log
 crash.*.log
 terraform.tfvars
+.env
 *.pem
 
