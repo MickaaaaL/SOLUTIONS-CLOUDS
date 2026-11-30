@@ -1,0 +1,9 @@
+# Copiez ce fichier vers terraform.tfvars et adaptez les valeurs.
+# Ne mettez jamais vos clés AWS secrètes dans ce fichier.
+
+aws_region       = "eu-west-3"
+key_name         = "nom-de-votre-key-pair-aws"
+private_key_path = "~/.ssh/votre-cle-privee.pem"
+
+# Remplacez 0.0.0.0/0 par votre adresse IP publique suivie de /32 si possible.
+ssh_cidr = "0.0.0.0/0"
