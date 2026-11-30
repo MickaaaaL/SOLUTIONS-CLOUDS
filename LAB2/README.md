@@ -25,7 +25,7 @@ Avec la configuration fournie, les conteneurs sont accessibles sur les ports `80
 
 ## Réutiliser le module depuis GitHub
 
-Le dossier `github-consumer` montre la référence GitHub :
+Le dossier `terraform_github_micka` montre la référence GitHub :
 
 ```hcl
 module "nginx" {
@@ -33,4 +33,4 @@ module "nginx" {
 }
 ```
 
-Pour travailler avec le module d'un camarade, remplacer cette URL par son dépôt et son chemin de module, puis exécuter `terraform init` depuis `LAB2/github-consumer`.
+Pour travailler avec le module d'un camarade, remplacer cette URL par son dépôt et son chemin de module, puis exécuter `terraform init` depuis `LAB2/terraform_github_micka`.
