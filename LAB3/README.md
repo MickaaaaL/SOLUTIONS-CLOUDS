@@ -5,7 +5,8 @@ Il ne crée pas de nouveau VPC.
 
 ## Fichiers
 
-- `main.tf` configure le provider AWS, vérifie le VPC et le subnet, crée le security group et l'instance EC2.
+- `provider.tf` configure le provider AWS et sa région.
+- `main.tf` vérifie le VPC et le subnet, puis crée le security group et l'instance EC2.
 - `variables.tf` contient les paramètres et leurs validations.
 - `outputs.tf` affiche l'ID, l'adresse IP publique et la commande SSH.
 - `terraform.tfvars.example` montre les valeurs à renseigner sans contenir de secret.
