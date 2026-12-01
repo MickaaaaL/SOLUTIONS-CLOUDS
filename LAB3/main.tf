@@ -10,8 +10,8 @@ data "aws_subnet" "main" {
 
 # Le security group est créé dans le VPC existant pour autoriser SSH.
 resource "aws_security_group" "ec2" {
-  name        = "lab3-ec2-ssh"
-  description = "Autorise la connexion SSH à l'instance du LAB3"
+  name        = "lab3-ec2-micka"
+  description = "Autorise la connexion SSH a l instance du LAB3"
   vpc_id      = data.aws_vpc.main.id
 
   ingress {
@@ -31,7 +31,7 @@ resource "aws_security_group" "ec2" {
   }
 
   tags = {
-    Name = "lab3-ec2-ssh"
+    Name = "lab3-ec2-micka"
   }
 }
 
@@ -44,6 +44,6 @@ resource "aws_instance" "lab3" {
   associate_public_ip_address = true
 
   tags = {
-    Name = "lab3-ec2"
+    Name = "lab3-ec2-micka"
   }
 }

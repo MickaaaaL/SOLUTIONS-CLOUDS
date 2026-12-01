@@ -1,0 +1,9 @@
+aws_region    = "eu-west-3"
+vpc_id        = "vpc-01b6138c71cc82aba"
+subnet_id     = "subnet-0855fbfcf29f845c3"
+name          = "lab4-germany-asg-micka"
+instance_type = "t2.micro"
+key_name      = "cle_micka"
+ssh_cidr      = "0.0.0.0/0"
+asg_min_size  = 2
+asg_max_size  = 3
